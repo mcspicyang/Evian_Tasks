@@ -53,7 +53,10 @@ a { color: inherit; text-decoration: none; }
 .nav ul a:hover { background: var(--glass); color: var(--off); }
 
 /* Hero */
-.hero { padding: clamp(80px, 14vw, 160px) 0 clamp(60px, 9vw, 110px); }
+.hero {
+  padding: clamp(80px, 14vw, 160px) 0 clamp(60px, 9vw, 110px);
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+}
 .hero h1 {
   font-weight: 300;
   font-size: clamp(2.8rem, 9vw, 7rem);
@@ -71,6 +74,16 @@ a { color: inherit; text-decoration: none; }
 .hero .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; animation: rise 1s .3s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
+/* Profile photo */
+.avatar {
+  width: clamp(180px, 26vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 10px rgba(240, 245, 247, 0.06), 0 0 80px rgba(184, 208, 222, 0.35);
+}
+
 .btn {
   display: inline-block; padding: 12px 26px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--glass);
@@ -83,9 +96,6 @@ a { color: inherit; text-decoration: none; }
 
 /* Sections */
 section { padding: clamp(50px, 8vw, 90px) 0; }
-.section-head { max-width: 60ch; margin-bottom: 40px; }
-.section-head h2 { font-weight: 300; font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.1; }
-.section-head p { margin-top: 12px; color: var(--light); }
 
 /* About */
 .about-card {
@@ -144,19 +154,16 @@ section { padding: clamp(50px, 8vw, 90px) 0; }
 .card-body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
 .card-body .num { color: var(--accent); font-size: 0.85rem; }
 .card-body h3 { font-weight: 500; font-size: 1.15rem; letter-spacing: -0.01em; }
-.card-body p { color: var(--light); font-size: 0.94rem; flex: 1; }
-.card-body .btn { align-self: flex-start; margin-top: 12px; padding: 9px 20px; font-size: 0.88rem; }
+.card-body .btn { align-self: flex-start; margin-top: auto; padding: 9px 20px; font-size: 0.88rem; }
 
-/* Contact + footer */
-.contact { text-align: center; }
-.contact h2 { font-weight: 300; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -0.03em; }
-.contact .actions { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+/* Footer */
 footer { padding: 40px 0 50px; text-align: center; color: var(--muted); font-size: 0.88rem; }
 
 @media (max-width: 760px) {
   .about-card { grid-template-columns: 1fr; }
   .nav .brand { display: none; }
   .nav { justify-content: center; }
+  .hero { flex-direction: column-reverse; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
