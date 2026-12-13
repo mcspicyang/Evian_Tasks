@@ -74,7 +74,7 @@ a { color: inherit; text-decoration: none; }
 .hero .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; animation: rise 1s .3s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
-/* Profile photo */
+/* Profile photo (circle) */
 .avatar {
   width: clamp(180px, 26vw, 320px);
   aspect-ratio: 1;
@@ -144,10 +144,10 @@ section { padding: clamp(50px, 8vw, 90px) 0; }
 .card:hover { transform: translateY(-5px); background: rgba(16, 24, 32, 0.5); border-color: var(--accent); }
 
 .shot {
-  aspect-ratio: 16 / 10; display: grid; place-items: center;
+  aspect-ratio: 16 / 10;
   background: linear-gradient(135deg, rgba(53, 75, 96, 0.8), rgba(115, 148, 172, 0.35));
   border-bottom: 1px solid var(--line);
-  color: var(--light); font-size: 0.85rem; position: relative;
+  position: relative;
 }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
